@@ -63,12 +63,12 @@ mermaid:
 
 # ===== KaTeX 数学公式 =====
 # 用 $...$ 行内公式、$$...$$ 块公式
-# 配合 hexo-renderer-kramed 插件（已装）：npm install hexo-renderer-kramed --save
-# kramed 会把 $...$ 转成 <span class="math math-inline">...</span>，下面两段 CDN 让 KaTeX 在浏览器里渲染
+# 渲染由 hexo-renderer-markdown-it + @neilsustc/markdown-it-katex 在构建期完成（见 _config.yml 的 markdown 配置）
+# 构建后 HTML 里已经是 <span class="katex">，主题只负责加载下面的 CDN 样式并显示
 # Butterfly 5.x 的 math 顶层配置（注意不是 katex:）
 math:
   use: katex                 # 可选 katex / mathjax；这里用 KaTeX（轻、快）
-  per_page: true             # 全站启用（设为 false 时，需要在文章的 front-matter 里加 math: true 才加载）
+  per_page: true             # 全站启用（设为 false 时，需要在文章 front-matter 里加 katex: true 才加载）
   hide_scrollbar: false
   katex:
     copy_tex: false          # 公式右键复制功能
